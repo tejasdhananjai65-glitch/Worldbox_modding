@@ -1,0 +1,34 @@
+{
+  "saiyanbox_config": [
+    {
+      "Id": "auto_transform",
+      "Type": "SWITCH",
+      "BoolVal": true,
+      "IconPath": "ui/icons/iconSSJ1",
+      "Callback": "SaiyanBox.SaiyanConfig:OnAutoTransformChanged"
+    },
+    {
+      "Id": "show_auras",
+      "Type": "SWITCH",
+      "BoolVal": true,
+      "IconPath": "ui/icons/iconSSB",
+      "Callback": "SaiyanBox.SaiyanConfig:OnShowAurasChanged"
+    },
+    {
+      "Id": "enable_ki_blasts",
+      "Type": "SWITCH",
+      "BoolVal": true,
+      "IconPath": "ui/icons/iconKamehameha",
+      "Callback": "SaiyanBox.SaiyanConfig:OnKiBlastsChanged"
+    },
+    {
+      "Id": "mui_dodge_chance",
+      "Type": "INT_SLIDER",
+      "IntVal": 92,
+      "MinIntVal": 50,
+      "MaxIntVal": 99,
+      "IconPath": "ui/icons/iconMUI",
+      "Callback": "SaiyanBox.SaiyanConfig:OnMuiDodgeChanged"
+    }
+  ]
+}

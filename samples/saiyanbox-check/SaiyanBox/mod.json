@@ -1,0 +1,14 @@
+{
+  "name": "SaiyanBox",
+  "GUID": "com.saiyanbox.worldbox",
+  "author": "SaiyanBoxTeam",
+  "version": "1.0.0",
+  "description": "Adds the Saiyan warrior race, exclusive Saiyan transformations (SSJ1, SSJ2, SSJ3, Oozaru, LSSJ, SSG, SSB, UI Sign, Mastered Ultra Instinct), autonomous MUI dodge & counter-attack mechanics, Zenkai Boosts, ranged Ki Blasts, and layered anime auras & hair models.",
+  "RepoUrl": "",
+  "iconPath": "icon.png",
+  "Dependencies": [],
+  "OptionalDependencies": [],
+  "IncompatibleWith": [],
+  "targetGameBuild": 0,
+  "UsePublicizedAssembly": true
+}

@@ -1,0 +1,38 @@
+# ---- Roslyn compile toolchain (restored on demand) ----
+# scripts/setup-toolchain.ps1 downloads Microsoft.Net.Compilers.Toolset 4.9.2
+# (the exact Roslyn build NeoModLoader embeds) and extracts it to scripts/toolchain/.
+# ~80 MB of binaries — never commit them.
+scripts/toolchain/
+
+# ---- compile-check output ----
+*.check.dll
+*.check.pdb
+
+# ---- .NET build output ----
+[Bb]in/
+[Oo]bj/
+*.dll
+*.pdb
+*.mdb
+
+# ---- archives ----
+*.zip
+*.7z
+*.tar.gz
+!*.png
+
+# ---- editors / OS ----
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# ---- secrets ----
+*.env
+*.env.*
+!.env.example
+secrets.json
+credentials.json

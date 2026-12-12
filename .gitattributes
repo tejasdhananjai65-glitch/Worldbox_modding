@@ -1,0 +1,17 @@
+# Normalise line endings in the repo; keep PowerShell native on Windows.
+* text=auto
+
+*.md   text eol=lf
+*.txt  text eol=lf
+*.json text eol=lf
+*.cs   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.ps1  text eol=crlf
+
+# binary assets
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.ico  binary
+*.pdb  binary
