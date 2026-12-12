@@ -903,9 +903,20 @@ For BepInEx plugins also exclude `BepInEx.dll` and `0Harmony.dll`
 
 ## 9. Modern Web Ecosystem & Distribution Standards (GameBanana, Steam Workshop, Neo Mod Maker)
 
-### 9.1 The GameBanana Hub (Game ID 7245)
+### 9.1 The GameBanana Hub (Game ID 11196)
 GameBanana is the primary public repository and discovery hub for WorldBox content mods:
-- **Game URL:** `https://gamebanana.com/games/7245`
+- **Game URL:** `https://gamebanana.com/games/11196`
+- **✅ CORRECTED 2026-11-10.** This section previously said game id **7245** and URL
+  `/games/7245`. That is wrong. The page's own metadata is authoritative:
+  `<meta property="gb:gameid" content="11196" />`,
+  `<meta property="gb:game_name" content="WorldBox" />`,
+  `<link rel="canonical" href="https://gamebanana.com/games/11196"/>`, and the
+  breadcrumb `games/11196 → WorldBox`. Use **11196**. (GameBanana also serves
+  `/add?gameid=11196` as the submission entry point.)
+- **Section counts on 2026-11-10:** Mods **796**, Questions 35, WiPs 23, Tutorials 11,
+  Tools 9, Projects 5, Threads 4, Concepts 2, Polls 1, Requests 1. The hub page also
+  renders a `ManagersList` module — that is where the mod managers behind the
+  `Modder` role live.
 - **Submission Classification:** Mods are tagged under Categories (`Characters`, `Traits`, `Gameplay`, `Overhauls`, `UI`) and Loader tags (`NeoModLoader / NML`).
 - **Prerequisites Section:** Professional authors always specify:
   1. Required WorldBox build (e.g. `0.51.2 Build 719`).
@@ -937,3 +948,78 @@ To ensure 100% player satisfaction and zero "mod doesn't load" reports on GameBa
    - If shipping C# source (standard), do NOT leave old compiled `.dll` binaries in the root, as NML will skip Roslyn runtime compilation.
 4. **Locale Keys Complete:**
    - Ensure `Locales/en.json` contains keys for every single trait (`trait_<id>`, `trait_<id>_info`), god power (`<id>`, `<id>_description`), and status effect. Never let players see raw engine keys in the UI.
+
+---
+
+## 10. Source pass — 2026-11-10
+
+A second pass over the public guides, focused on the **learning prerequisites**, the
+**four modding paths**, and the **publishing pipeline**. Full write-up with the
+verified discrepancies: **[`05-modding-paths.md`](./05-modding-paths.md)**.
+
+### 10.1 New sources
+
+| URL | Type | Contributes |
+|---|---|---|
+| https://www.w3schools.com/cs/index.php | Learning C# | The community's own recommended starting point — named "the most basic CSharp knowledge" in the NML tutorial's "People" section |
+| https://www.w3schools.com/git/ | Learning Git | Basic Git usage, listed alongside C# as a prerequisite |
+| https://worldboxopenmods.gitbook.io/mod-tutorial-en/make-mod/start | GitBook (official) | Environment, code editors, decompilers, asset tools, debugging tools. Last updated 2024-02-19 |
+| https://worldboxopenmods.gitbook.io/mod-tutorial-en/make-mod/createmod | GitBook | The two ways to create a mod — from the ModTemplate, or from an empty folder. IDE setup, .NET Framework 4.8 |
+| https://worldboxopenmods.gitbook.io/mod-tutorial-en/make-mod/bepinex | GitBook | NML↔BepInEx recognition: the four assembly attributes, plugin layout, "DLL is recognised only when it references Assembly-CSharp.dll" |
+| https://worldboxopenmods.gitbook.io/mod-tutorial-en/packed/basicmod | GitBook | `BasicMod` vs `IMod`, `Locales/` auto-load, `default_config.json`, CSV localisation |
+| https://worldboxopenmods.gitbook.io/mod-tutorial-en/llms.txt | GitBook index | The complete doc index. **Every page has a Markdown version — append `.md` to the URL.** |
+| https://github.com/WorldBoxOpenMods/ModExample/ | GitHub (official, MIT) | The canonical example project — a **`.csproj`/`.sln`**, not a loose source folder. `content/`, `ui/`, `Locales/`, `GameResources/`, `additional_resources/` |
+| https://the-official-worldbox-wiki.fandom.com/wiki/How_to_make_mods_(native_modding_system) | Official wiki | The vanilla path: VS setup, the `WorldBoxMod` class contract, build/install steps. **Contains stale API names — see §10.3** |
+| https://steamcommunity.com/sharedfiles/filedetails/?id=2106187116 | Steam Workshop guide | BepInEx walkthrough. **Body not machine-readable at fetch time (HTTP 429)** — URL recorded, contents unverified |
+| https://gamebanana.com/tuts/16266 | GameBanana tutorial | *"Your guide to Modding"* by **AdinizWarcraft**, 2023-06-20. NCMS-era. Metadata only (client-side rendered) |
+| https://gamebanana.com/posts/9625612 | GameBanana post | In question 20954 ("How To I Publish A Mod"), by **Amaruq**. Source of the "select WorldBox as your game" caveat |
+| https://markamibox.github.io/worldbox-modding-box/ | Static site | The "Worldbox Modding-Box" guide by **MarkamiBox** — traces itself against NML 1.2.0.1 / WorldBox 0.51.2 build 719, the same versions this corpus was verified against. Raw Markdown sources on GitHub, already indexed in `references/sources.md` |
+
+**A note on the GitBook:** it publishes a Markdown version of every page — append
+`.md` to any page URL — and a full index at `/llms.txt`. This is the highest-quality
+public NML documentation and it is machine-readable, which most of the community
+links are not.
+
+### 10.2 The Steam Workshop upload gesture
+
+From the GitBook's Mod Upload page — previously absent from this corpus:
+
+> Click the mod icon **eight times exactly**, with an interval **under 1 second**.
+> Then wait **3 seconds**. An upload window should pop up.
+
+Top field = the `fileID` (empty on first upload; the id from the item's Workshop URL
+on later uploads). Bottom field = the changelog.
+
+Three authentication routes: **Discord** (needs the `Modder` role), **GitHub
+Organization** (join `WorldBoxOpenMods`, email `<wbopenmods@gmail.com>`, subject
+`WorldBoxOpenMods`, body = your GitHub username, attach the mod; up to a week), or
+**Skip Authentication** → the item is tagged `Unverified Mods`.
+
+### 10.3 ⚠️ Stale API names in the official native guide
+
+The official wiki's native modding guide shows:
+
+```csharp
+var giantTrait = AssetManager.traits.get("giant");
+giantTrait.baseStats.scale = 0.50f;
+var human = AssetManager.unitStats.get("unit_human");
+human.traits.Add("giant");
+```
+
+Checked against `evidence/eval-baseline/api/game-api-full.txt` (the live assembly):
+
+| Guide writes | Reality |
+|---|---|
+| `AssetManager.unitStats` | **Does not exist.** The library is `AssetManager.actor_library` |
+| `unit_human` | The actor id is `human` |
+| `giantTrait.baseStats.scale` | The field is `base_stats`, and `BaseStats` has **no typed `scale` field** — only an indexer. Use `base_stats["scale"] = 0.5f` |
+| `human.traits.Add("giant")` | ✅ Correct — `ActorAsset.traits` is `List<string>` |
+
+Full evidence: `05-modding-paths.md` §4. This is the strongest argument for the
+existence of this corpus: **a member name that is not verified against the live
+assembly is a coin flip — in guides as well as in hallucinations.**
+
+### 10.4 Corrected during this pass
+
+- **§9.1 GameBanana game id: 7245 → 11196.** Verified from the hub page's own
+  `gb:gameid` / `gb:game_name` / canonical-link metadata.

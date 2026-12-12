@@ -1,14 +1,16 @@
 ---
 name: worldbox-modder
 description: |
-  Author, compile-check, install and debug WorldBox (God Simulator) mods built on the
-  NeoModLoader (NML) C# modding API. Use this when the user asks to "make a WorldBox
+  Author, compile-check, install, publish and debug WorldBox (God Simulator) mods built on the
+  NeoModLoader (NML) C# modding API, and pick the right modding path (NML, BepInEx or native)
+  when NML is not the right fit. Use this when the user asks to "make a WorldBox
   mod", "add a trait / god power / race / effect / building to WorldBox", "why isn't my
-  WorldBox mod loading", "WorldBox modding", "NML mod", or wants to extend an existing
-  mod inside the WorldBox Mods folder. Also use when a WorldBox mod fails to compile,
-  loads but does nothing, shows raw keys instead of names, has missing icons, or has
-  missing translations. Do NOT use for general C# questions unrelated to a WorldBox
-  mod, or for mods of other Unity games.
+  WorldBox mod loading", "WorldBox modding", "NML mod", "BepInEx mod", "native mod",
+  "publish my WorldBox mod", "upload my mod to GameBanana", "Steam Workshop mod", or wants
+  to extend an existing mod inside the WorldBox Mods folder. Also use when a WorldBox mod
+  fails to compile, loads but does nothing, shows raw keys instead of names, has missing
+  icons, or has missing translations. Do NOT use for general C# questions unrelated to a
+  WorldBox mod, or for mods of other Unity games.
 ---
 
 # WorldBox Modder
@@ -20,19 +22,50 @@ source, not DLLs.
 Everything below is verified against a live install (WorldBox 0.51.2, NML 1.2.0.1,
 Unity 2022.3.60f1). The full API surface lives in `references/`.
 
+The procedure below is the **NML** path, which is the right default. NML is not the
+only way to mod WorldBox — BepInEx and the vanilla "native" path exist too. If the
+request is not an ordinary NML mod, or if the user wants to publish rather than just
+build, step 0 and step 9 redirect to the right reference instead of forcing the
+NML workflow.
+
 ## Inputs to collect
 
 - **What the mod should do** — one trait, one god power, one race, one effect, a UI tab,
   a gameplay tweak. If the user says "make me a mod" without specifics, agree **one
   concrete mechanic** before writing code. Undefined scope is the main source of broken
   mods.
+- **Which modding path** — NML by default. BepInEx for engine-level hooks, dev tools
+  or anything that must run before the game initialises. Native (vanilla) when no
+  loader may be installed. NCMS is dead — it is only for *playing* old NCMS-only mods,
+  never for authoring. Full comparison: `references/modding-paths.md`.
 - **The mod id** — becomes `GUID` in `mod.json`. It must be unique in the install and
   must never change after release: NML keys the compiled DLL, the saved mod config, and
   dependency symbols off it. Changing it orphans the player's settings.
 - **Whether to install and launch** — installing writes into the game folder, launching
   opens a window. Confirm before doing either.
+- **Whether to publish** — GameBanana, Steam Workshop, or GitHub. Publishing creates
+  an artifact visible to other players, so confirm the target before doing it.
+  Procedure: `references/publishing.md`.
 
 ## Procedure
+
+### 0. Choose the modding path
+
+Default to **NML** and run the procedure below. Switch only when the request actually
+calls for it:
+
+| Signal | Path |
+|---|---|
+| A trait, god power, item, building, biome, UI tab, localisation | **NML** — run steps 1-8 |
+| An overlay, a dev tool, a hook that must run before game init | **BepInEx** — `references/modding-paths.md` §4 |
+| "No loader", a self-contained mod, or the user is modding the raw game assembly | **Native** — `references/modding-paths.md` §3 |
+| An old NCMS mod the user wants to *play* | Nothing to author; NCMS is discontinued |
+| The user wants to publish | NML build first, then step 9 |
+
+⚠️ **Community guides are not a substitute for this skill's API reference.** The most
+read native and NCMS guides use member names that no longer exist in the current
+build (`AssetManager.unitStats`, `baseStats.scale`). Verify every member name against
+`references/game-api.md` before writing it, whatever the source says.
 
 ### 1. Locate the install and read the loader's state
 
@@ -243,12 +276,36 @@ Launch WorldBox and read
 
 Symptom → cause → fix table: `references/troubleshooting.md`.
 
+### 9. Publish (only when the user asks)
+
+A built mod is not a shipped mod. Confirm the target channel first — publishing
+creates an artifact other players will download.
+
+- **GameBanana** — the community's home, and the normal first stop. ⚠️ Select
+  **"WorldBox"** as the game when uploading; the published walkthrough uses a
+  different game as its running example and following it literally files the mod
+  under the wrong game.
+- **Steam Workshop** — uploaded from inside the game: click the mod icon **eight
+  times, under 1 second apart**, then wait 3 seconds. The top field is the
+  `fileID` (leave it empty the first time); the bottom is the changelog. Publishing
+  without the Discord **Modder** role tags the item `Unverified Mods`.
+- **GitHub** — the source repository, not a player-facing channel.
+
+Getting the **Modder** role: publish on GameBanana first, then DM a mod manager with
+the link to your published mod and why you want the role. Expect feedback within a
+few days.
+
+Full procedure, the authentication routes for Workshop upload, and the pre-flight
+checklist: `references/publishing.md`.
+
 ## Output contract
 
 - A mod folder with `mod.json` plus `Code\*.cs`, optionally `Locales\`, `GameResources\`,
   `icon.png`.
 - A clean `compile-mod.ps1` run (exit code 0), reported to the user.
 - When installed and launched: the exact `Player.log` lines proving load, quoted.
+- When publishing was requested: the channel, the item/page URL, and which
+  authentication route was used — or, if it was not actually published, say so plainly.
 - Anything that could not be verified stated plainly, not implied.
 - Where each API fact came from: `references/sources.md`.
 

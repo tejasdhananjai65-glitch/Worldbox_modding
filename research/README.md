@@ -27,6 +27,7 @@ It synthesizes findings from:
 | [03-web-corpus.md](./03-web-corpus.md) | Research Corpus | Curated web and community documentation covering official guides, GitHub repositories, and historical modding evolution (NCMS to NML). |
 | [04-installed-mods-analysis.md](./04-installed-mods-analysis.md) | Empirical Analysis | Exhaustive comparative audit of community mods, scale metrics, common anti-patterns, and modern studio-grade architectural recipes. |
 | [04-best-template-mod.md](./04-best-template-mod.md) | Template Blueprint | Structural specification of the ideal WorldBox mod template incorporating multi-language support, custom UI, and automated compile checks. |
+| [05-modding-paths.md](./05-modding-paths.md) | Paths & Distribution | The **four modding paths** (NML, BepInEx, native, legacy NCMS), learning prerequisites, the publishing pipeline (Steam Workshop upload, GameBanana, GitHub), and the **`Modder` role** process. Also records the **verified API discrepancies** in the official native guide. |
 
 ---
 

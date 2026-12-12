@@ -14,6 +14,13 @@ unless `mod.json` sets `UsePublicizedAssembly: false`.
 > fields*, but public type names and most public members keep readable names because
 > mods depend on them.
 
+> ⚠️ **This file overrides any guide you read elsewhere.** The official wiki's native
+> modding guide shows `AssetManager.unitStats` and `giantTrait.baseStats.scale = 0.5f`.
+> **Neither exists.** The species library is `AssetManager.actor_library`, the field is
+> `base_stats`, and `BaseStats` has **no typed `scale` field** — only an indexer, so it
+> is `base_stats["scale"] = 0.5f`. See `modding-paths.md` §3 for the evidence.
+> Verify every member name here before writing it, whatever the source says.
+
 ---
 
 ## 1. Where everything registers: `AssetManager`

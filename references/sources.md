@@ -79,7 +79,19 @@ Fetched successfully. Ratings: 5 = authoritative and detailed, 1 = thin or outda
 | https://worldbox.fandom.com/ru/wiki/Моддинг | Russian wiki — install paths, workshop item ids, precompiled-mod rules | 3 |
 | https://gamebanana.com/tuts/20297 | NML + BepInEx guide (newer) | 4 |
 | https://gamebanana.com/tuts/16266 | Legacy NCMS guide — concepts and the older localisation approach | 2 |
-| https://gamebanana.com/games/11196 | GameBanana WorldBox hub — where the modding scene actually lives | 3 |
+| https://gamebanana.com/games/11196 | GameBanana WorldBox hub — where the modding scene actually lives. **Game id confirmed 11196** via the page's own `gb:gameid` / `gb:game_name` / canonical-link metadata (2026-11-10). Section counts then: Mods 796, Questions 35, Tutorials 11, Tools 9 | 3 |
+| https://worldboxopenmods.gitbook.io/mod-tutorial-en/make-mod/start | The official GitBook — environment, code editors, decompilers, asset tools, debug tools. **Every page has a Markdown version: append `.md`. Index at `/llms.txt`** | 5 |
+| https://worldboxopenmods.gitbook.io/mod-tutorial-en/make-mod/createmod | Creating a mod — from the ModTemplate or from an empty folder; IDE setup, .NET Framework 4.8 | 5 |
+| https://worldboxopenmods.gitbook.io/mod-tutorial-en/make-mod/bepinex | NML↔BepInEx recognition: the four assembly attributes, plugin folder layout, "a DLL is recognised as a mod only when it references `Assembly-CSharp.dll`" | 5 |
+| https://worldboxopenmods.gitbook.io/mod-tutorial-en/packed/basicmod | `BasicMod` vs `IMod`, `Locales/` auto-load, `default_config.json`, CSV localisation | 4 |
+| https://worldboxopenmods.gitbook.io/mod-tutorial-en/other-techs/modupload | The Steam Workshop upload gesture (8 clicks, <1 s apart, wait 3 s), `fileID`/changelog fields, the three authentication routes | 5 |
+| https://github.com/WorldBoxOpenMods/ModExample/ | The canonical example project — a **`.csproj`/`.sln`**, not a loose source folder. `content/`, `ui/`, `Locales/`, `GameResources/`, `additional_resources/`. Its `mod.json` has no `GUID` (packed form) | 5 |
+| https://www.w3schools.com/cs/index.php | Learning C# — the community's own recommended starting point | 3 |
+| https://www.w3schools.com/git/ | Learning Git | 3 |
+| https://the-official-worldbox-wiki.fandom.com/wiki/How_to_make_mods_(native_modding_system) | The vanilla path: VS setup, the `WorldBoxMod` class contract, build/install steps. **⚠️ Contains stale API names — see `modding-paths.md` §3** | 3 |
+| https://markamibox.github.io/worldbox-modding-box/ | The "Worldbox Modding-Box" guide — traced against NML 1.2.0.1 / WorldBox 0.51.2 build 719. Raw Markdown sources already indexed above | 5 |
+| https://gamebanana.com/posts/9625612 | "How To I Publish A Mod" thread — source of the "select **WorldBox** as your game" caveat | 4 |
+| https://steamcommunity.com/sharedfiles/filedetails/?id=2106187116 | BepInEx guide (Steam). **Body unverified — Steam returned HTTP 429 at fetch time** | 2 |
 | https://steamcommunity.com/app/1206560/workshop/ | The live Workshop — confirms app id **1206560** and the current mod categories | 5 |
 | https://steamcommunity.com/sharedfiles/filedetails/?id=3080294469 | NML Workshop item — returns "hidden or no permission", so **unverified as publicly subscribable** | 2 |
 | https://steamcommunity.com/sharedfiles/filedetails/?id=3273791624 | WBML Workshop item — confirmed **removed** from the community | 4 |
@@ -115,6 +127,15 @@ Cited by other sources but not retrieved directly, so treat their details as unc
   `NML\commit` — it contains types absent from that commit and from upstream `master`
   (notably `NeoModLoader.utils.Builders.*`). The installed DLL is treated as ground
   truth; the pinned source is used only to explain semantics.
+- **Community guides are not a substitute for this skill's API reference.** The
+  official wiki's native modding guide uses `AssetManager.unitStats` and
+  `giantTrait.baseStats.scale`. Neither exists in the live assembly: the library is
+  `AssetManager.actor_library`, and `BaseStats` exposes an indexer, not a typed
+  `scale` field (`PROP System.Single Item { get; set; }`). The guide's
+  `human.traits.Add("giant")` *is* correct. Checked against
+  `<repo-root>/research/evidence/eval-baseline/api/game-api-full.txt` on 2026-11-10 — full
+  evidence in `modding-paths.md` §3. **Verify every member name against
+  `game-api.md`, whatever the source claims.**
 
 ---
 
