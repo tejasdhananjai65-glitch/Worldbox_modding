@@ -13,9 +13,15 @@ WorldBox ships a mod loader called **NeoModLoader (NML)**. Verified locations:
 | Compile output | `worldbox_Data\StreamingAssets\mods\NML\CompiledMods\<MODID>.dll` + `.pdb` |
 | Enable/disable | `worldbox_Data\StreamingAssets\mods\NML\mod_compile_records.json` |
 | Tab ordering | `worldbox_Data\StreamingAssets\mods\NML\tab_order_records.json` |
-| NML version | `worldbox_Data\StreamingAssets\mods\NML\commit` → `02266fe8185d940c4065185de0a117c18975cf09` |
+| NML version | `worldbox_Data\StreamingAssets\mods\NML\commit` → `02266fe8185d940c4065185de0a117c18975cf09` (1.2.0.1) at measurement time; the live install has since moved to `f6017bdcb6a3cfd4855d634e41b274f013463092` (1.2.1.1) |
 | Game assemblies | `worldbox_Data\Managed\` (162 DLLs) |
 | Per-mod config | `%USERPROFILE%\AppData\LocalLow\mkarpenko\WorldBox\mods_config\` |
+
+> **★ Vendored.** `TURBO_SAKUGA` (Combat Gods) — the mod this document treats as the
+> gold standard — is now copied byte-for-byte into the repo at
+> [`../samples/combat-gods/`](../samples/combat-gods/). Read the mod's own design
+> document at `../samples/combat-gods/README.md`, and the analysis of *why* each
+> file is structured the way it is below.
 
 `NeoModLoader.dll` embedded-resource names (verified by byte-scanning the DLL):
 `NeoModLoader.resources.assemblies.{0Harmony.dll, Assembly-CSharp-Publicized.dll, Microsoft.CodeAnalysis.CSharp.dll, Microsoft.CodeAnalysis.dll, Mono.Cecil.dll, Mono.Cecil.Pdb.dll, MonoMod.RuntimeDetour.dll, MonoMod.Utils.dll, YamlDotNet.dll, Facepunch.Steamworks.*.dll, Gameloop.Vdf.dll, System.*.dll, NeoModLoader.AutoUpdate.dll}`, plus `NeoModLoader.resources.locales.{ch,cz,en}.json`.

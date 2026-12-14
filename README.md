@@ -28,6 +28,40 @@ Verified against a live install: **WorldBox 0.51.2**, **NML 1.2.0.1 / 1.2.1.1**,
 
 ---
 
+## The gold standard: `samples/combat-gods/`
+
+The repo ships a complete, real, studio-grade NML mod as the reference implementation:
+
+**Combat Gods – Anime Combat for WorldBox** by **Turbo** — vendored **verbatim**
+(959 files, 303 C# sources, 9.45 MB) into `samples/combat-gods/`.
+
+It is the right reference because it does all the hard things at once:
+
+- **AI-assisted, human-directed.** Turbo built it with Claude from his own design —
+  so it shows what a competent agent-authored NML mod looks like when a human owns
+  the architecture. That is precisely what this skill is trying to produce.
+- **Frame-by-frame animation** drawn in the game's own pixel art by the mod's code —
+  squash and stretch, smears, afterimages, hit-stops, shockwaves.
+- **A real combat AI** that reads the battlefield, chains techniques into combos and
+  fights long duels.
+- **Graceful degradation** — `Code/Compat/` carries a compatibility module for
+  another mod, i.e. it detects its neighbours and stays out of their way.
+- **Data-driven content** — the eight combat schools are JSON in `Forge/`, so adding
+  one is data, not code.
+
+`samples/sample-mod/` and `samples/sample-mod2/` are the shapes to actually start
+from; Combat Gods is the target to aspire to. Full detail, provenance and terms:
+[`samples/README.md`](./samples/README.md).
+
+> **Third-party.** Combat Gods is Turbo's work, redistributed here unmodified for
+> study. All rights remain with the author. It was freely published on the
+> [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3819684072)
+> and [GameBanana](https://gamebanana.com/mods/727740); no licence was published
+> with it. Delete `samples/combat-gods/` if the author asks — nothing else depends
+> on it.
+
+---
+
 ## Repository layout
 
 ```
@@ -72,10 +106,13 @@ worldbox-research-skill/
 │   └── eval-round-1-verdict.md   # scored comparison + skill defects that were then fixed
 │
 └── samples/                    # working reference mods
+    ├── README.md                # what each sample is for, and why Combat Gods leads
+    ├── combat-gods/             # ★ the gold standard — Combat Gods by Turbo, vendored
+    │                            #   verbatim (959 files, 303 .cs) — third-party, see
+    │                            #   samples/README.md for attribution
     ├── sample-mod/              # minimal: mod.json + trait + power button
     ├── sample-mod2/             # extended: localised traits, statuses, custom tab
-    ├── eval-with-skill/         # the mod the eval produced, from the skill alone
-    └── saiyanbox-check/         # a larger multi-file mod used to cross-check the API
+    └── eval-with-skill/         # the mod the eval produced, from the skill alone
 ```
 
 ---

@@ -9,7 +9,7 @@ from memory — it was read out of the live install or fetched from the web.
 
 | Path | What it proves |
 |---|---|
-| `worldbox_Data\StreamingAssets\mods\NML\commit` | The exact NML revision in use: `02266fe8185d940c4065185de0a117c18975cf09`. |
+| `worldbox_Data\StreamingAssets\mods\NML\commit` | The exact NML revision in use. Measured at `02266fe8185d940c4065185de0a117c18975cf09` (1.2.0.1); the live install has since moved to `f6017bdcb6a3cfd4855d634e41b274f013463092` (1.2.1.1), and the API was re-verified against both — they agree on every point documented here. **Read this file, never assume it.** |
 | `worldbox_Data\StreamingAssets\mods\NeoModLoader.dll` | The loader itself — `IMod`, `BasicMod<T>`, `ModDeclare`, `LM`, `RF`, `PowerButtonCreator`, `TabManager`, the feature system. Read via Mono.Cecil metadata + IL, no execution. |
 | `worldbox_Data\StreamingAssets\mods\NML\Assembly-CSharp-Publicized.dll` | The de-obfuscated + publicized game assembly. The source of every game API signature in `game-api.md`. |
 | `worldbox_Data\StreamingAssets\mods\NML\Assemblies\` | The embedded toolchain: `Microsoft.CodeAnalysis*.dll` (Roslyn **4.9.2**), `0Harmony.dll` (**2.9.0**), `Mono.Cecil.dll`, `MonoMod.*`, `YamlDotNet`, `Facepunch.Steamworks.*`. |
@@ -28,6 +28,7 @@ from memory — it was read out of the live install or fetched from the web.
 | `StreamingAssets\mods\NeoModLoader.AutoUpdate_memload.dll` | The auto-updater. Decompiled to recover `UpdateHelper.BackupFile` / `TryReplaceFile` / `GetDLLVersion` — the mechanism behind the loader-loss incident in `troubleshooting.md`. |
 | `NML\mod_compile_records.json` | The `compile_environment` field — the real preprocessor symbols (`NML_WINDOWS`, `NML_GAME_VERSION_0_51_2`, `NML_GAME_VERSION_0_51`). |
 | `NML\CompiledMods\COM_EXAMPLE_WORLDBOXMODDERTEMPLATE.dll` | The compiled output of the verification mod — proof the whole pipeline works. |
+| `Mods\TURBO_SAKUGA\` (vendored at `samples\combat-gods\`) | **Combat Gods** by Turbo — 959 files, 303 `.cs`, the gold-standard reference implementation. Copied byte-for-byte from the live install; see `samples/README.md` for attribution and terms |
 
 ### Pinned upstream source
 
@@ -92,6 +93,9 @@ Fetched successfully. Ratings: 5 = authoritative and detailed, 1 = thin or outda
 | https://markamibox.github.io/worldbox-modding-box/ | The "Worldbox Modding-Box" guide — traced against NML 1.2.0.1 / WorldBox 0.51.2 build 719. Raw Markdown sources already indexed above | 5 |
 | https://gamebanana.com/posts/9625612 | "How To I Publish A Mod" thread — source of the "select **WorldBox** as your game" caveat | 4 |
 | https://steamcommunity.com/sharedfiles/filedetails/?id=2106187116 | BepInEx guide (Steam). **Body unverified — Steam returned HTTP 429 at fetch time** | 2 |
+| https://steamcommunity.com/sharedfiles/filedetails/?id=3819684072 | **Combat Gods** on the Steam Workshop, by `turbonexic`. Confirms the author, the "mod by Turbo / made with the help of Claude (AI)" credit, and the NML requirement | 5 |
+| https://gamebanana.com/mods/727740 | **Combat Gods** on GameBanana — the canonical distribution page. Credits "nexic — Creator"; versions 1.0.0 → 1.0.7; "Requires NeoModLoader and works with WorldBox 0.51.2" | 5 |
+| https://www.reddit.com/r/Worldbox/comments/1x60zdd/introducing_combat_gods_the_coolest_fighting_mod/ | The author's own announcement — "most of the mod's code was written by Claude (an AI), based on my design and guidance" | 4 |
 | https://steamcommunity.com/app/1206560/workshop/ | The live Workshop — confirms app id **1206560** and the current mod categories | 5 |
 | https://steamcommunity.com/sharedfiles/filedetails/?id=3080294469 | NML Workshop item — returns "hidden or no permission", so **unverified as publicly subscribable** | 2 |
 | https://steamcommunity.com/sharedfiles/filedetails/?id=3273791624 | WBML Workshop item — confirmed **removed** from the community | 4 |
@@ -120,9 +124,11 @@ Cited by other sources but not retrieved directly, so treat their details as unc
   for **mod settings rows**. The game's own god powers use `<id>` and `<id>_description`,
   confirmed against `resources.assets`. The god power convention in this skill follows
   the game, not the doc comment.
-- **NML version.** The installed loader is 1.2.0.1 while upstream has released 1.2.1 and
-  1.2.1.1. Features added in 1.2.1 (Mod Hub upload, `SELECT` config type) may not exist in
-  the installed build.
+- **NML version.** The API was measured against loader **1.2.0.1** (commit `02266fe8`)
+  and re-verified against **1.2.1.1** (commit `f6017bdc`); both agree on every point
+  documented here. The live install is currently on 1.2.1.1. Features added in 1.2.1
+  (Mod Hub upload, `SELECT` config type) are therefore available but were not part
+  of the original measurement.
 - **The installed `NeoModLoader.dll` is newer than the pinned commit** recorded in
   `NML\commit` — it contains types absent from that commit and from upstream `master`
   (notably `NeoModLoader.utils.Builders.*`). The installed DLL is treated as ground

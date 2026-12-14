@@ -19,8 +19,16 @@ NeoModLoader (NML) is the maintained loader for WorldBox. It compiles a mod's C#
 **at game startup** with an embedded Roslyn 4.9.2 and loads the result. Mod authors ship
 source, not DLLs.
 
-Everything below is verified against a live install (WorldBox 0.51.2, NML 1.2.0.1,
-Unity 2022.3.60f1). The full API surface lives in `references/`.
+Everything below is verified against a live install (WorldBox 0.51.2, NML 1.2.0.1 /
+1.2.1.1, Unity 2022.3.60f1). The full API surface lives in `references/`.
+
+**The reference implementation is vendored in this skill.** `samples/combat-gods/`
+holds **Combat Gods** by Turbo — a complete studio-grade NML mod (303 source files),
+copied byte-for-byte from a live install. When a recipe says "seen in the wild",
+the working implementation is usually right there. Read
+`samples/combat-gods/README.md` before starting, and `samples/sample-mod/` to
+begin. Note that Combat Gods is third-party and redistributed unmodified for study
+— all rights remain with its author.
 
 The procedure below is the **NML** path, which is the right default. NML is not the
 only way to mod WorldBox — BepInEx and the vanilla "native" path exist too. If the

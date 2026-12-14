@@ -1,0 +1,11 @@
+{
+ "sakuga_sit_last_stand": "{0} стоит насмерть!",
+ "sakuga_sit_title_champions": "Чемпионы",
+ "sakuga_sit_champions": "{0} и {1} выходят вперёд как чемпионы своих армий",
+ "sakuga_sit_champion_fell": "Пал чемпион {0}!",
+ "sakuga_sit_rout": "{0} обращает вражеский строй в бегство!",
+ "sakuga_sit_underdog": "Безвестный боец {0} повергает грозного врага: {1} {2}!",
+ "sakuga_sit_vengeance": "{0} клянётся отомстить за соратника: {1}!",
+ "sakuga_sit_vengeance_on": "{0} клянётся отомстить врагу: {1}!",
+ "sakuga_sit_challenge": "{0} бросает вызов противнику: {1}!"
+}

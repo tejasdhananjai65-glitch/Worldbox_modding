@@ -1,0 +1,13 @@
+{
+ "trait_sakuga_starfall": "Lluvia de Estrellas",
+ "trait_sakuga_starfall_info": "El cielo se tiñe de rojo y el mundo contiene el aliento: llueven estrellas sobre todo el campo de batalla, cada una un cráter en llamas, y el Dios cae el último, como el sol que transforma la tierra",
+ "trait_sakuga_starfall_info_2": "",
+ "trait_sakuga_zero_moment": "Instante Cero",
+ "trait_sakuga_zero_moment_info": "El tiempo se detiene para todos salvo para el Dios. Doce cortes desde doce direcciones, y solo cuando envaina su hoja se parten su enemigo y el suelo bajo sus pies",
+ "trait_sakuga_zero_moment_info_2": "",
+ "trait_sakuga_last_light": "Última Luz",
+ "trait_sakuga_last_light_info": "El golpe que debía acabar con él nunca llega. Dos latidos en un mundo congelado, y entonces el Dios se alza en un pilar dorado y su despertar abrasa la tierra a su alrededor",
+ "trait_sakuga_last_light_info_2": "",
+ "sakuga_god_fallen": "Ha caído el Dios del Combate {0}",
+ "sakuga_fallen": "{0} ha caído"
+}

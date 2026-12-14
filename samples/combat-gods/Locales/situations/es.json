@@ -1,0 +1,11 @@
+{
+ "sakuga_sit_last_stand": "¡{0} resiste hasta el final!",
+ "sakuga_sit_title_champions": "Campeones",
+ "sakuga_sit_champions": "{0} y {1} dan un paso al frente como campeones de sus ejércitos",
+ "sakuga_sit_champion_fell": "¡Ha caído el campeón {0}!",
+ "sakuga_sit_rout": "¡La línea enemiga se quiebra ante {0}!",
+ "sakuga_sit_underdog": "¡Un desconocido, {0}, ha derribado al {1} {2}!",
+ "sakuga_sit_vengeance": "¡{0} jura venganza por {1}!",
+ "sakuga_sit_vengeance_on": "¡{0} jura vengarse de {1}!",
+ "sakuga_sit_challenge": "¡{0} desafía a {1}!"
+}

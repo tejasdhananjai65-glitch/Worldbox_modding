@@ -1,0 +1,14 @@
+{
+  "name": "Combat Gods",
+  "author": "Turbo",
+  "version": "1.0.4",
+  "description": "Anime combat for WorldBox: six tiers from Novice to Combat God, with auras, techniques and duels.",
+  "GUID": "TURBO_SAKUGA",
+  "iconPath": "icon.png",
+  "targetGameBuild": 719,
+  "ModType": "NEOMOD",
+  "UsePublicizedAssembly": true,
+  "Dependencies": [],
+  "OptionalDependencies": [],
+  "IncompatibleWith": []
+}

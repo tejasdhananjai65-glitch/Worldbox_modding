@@ -91,7 +91,7 @@ $asmName = (Split-Path -Leaf $ModPath) -replace '[^A-Za-z0-9_]', '_'
 if (-not $Out) { $Out = Join-Path $env:TEMP "$asmName.check.dll" }
 
 $argList = @(
-  '-nologo', '-nostdlib+', '-target:library', "-out:$Out",
+  '-nologo', '-nostdlib+', '-target:library', ("-out:`"$Out`""),
   '-langversion:latest', '-unsafe+', '-optimize+', '-deterministic+',
   '-nowarn:1701,1702,0436'
 )
@@ -106,16 +106,25 @@ if (-not $Quiet) {
   Write-Host ""
 }
 
-$output = & $csc @argList 2>&1
+# The reference set alone is ~24 KB of paths and each source adds more, so a mod
+# with many files overflows the Windows 32,767-character command-line limit
+# ("The filename or extension is too long"). Roslyn takes a response file: one
+# argument per line, parsed with normal command-line quoting rules. The args
+# above are already correctly quoted, so they are written verbatim - adding a
+# second layer of quotes would break paths containing spaces.
+$rsp = Join-Path $env:TEMP ("csc-check-$asmName.rsp")
+[System.IO.File]::WriteAllLines($rsp, $argList, (New-Object System.Text.UTF8Encoding($false)))
+
+$output = & $csc "@$rsp" 2>&1
 $code = $LASTEXITCODE
 
-$errLines  = @($output | Where-Object { $_ -match ': error CS\d+' })
-$warnLines = @($output | Where-Object { $_ -match ': warning CS\d+' })
+$errLines  = @($output | Where-Object { $_ -match 'error CS\d+' })
+$warnLines = @($output | Where-Object { $_ -match 'warning CS\d+' })
 
 foreach ($l in $warnLines) { Write-Host $l -ForegroundColor Yellow }
 foreach ($l in $errLines)   { Write-Host $l -ForegroundColor Red }
 foreach ($l in $output) {
-  if ($l -notmatch ': (error|warning) CS\d+') { Write-Host $l }
+  if ($l -notmatch '(error|warning) CS\d+') { Write-Host $l }
 }
 
 if ($code -eq 0) {

@@ -4,6 +4,17 @@ Each recipe is a working pattern taken from a real installed mod or verified aga
 the live game assembly. Paths are relative to
 `C:\Program Files (x86)\Steam\steamapps\common\WorldBox\Mods\`.
 
+> **The gold standard is vendored in this repo.** `samples/combat-gods/` holds
+> **Combat Gods** by Turbo — a complete, studio-grade NML mod (303 source files),
+> copied byte-for-byte from a live install. When a recipe below says "seen in the
+> wild", the full working implementation of that idiom is usually sitting right
+> there. Read `samples/combat-gods/README.md` first: it explains what the mod does
+> and how its code is organised (`Combat.cs`, `Brain.cs`, `Moves.cs`, `Techniques/`,
+> `Choreo/`, `Dynamics/`, `Compat/`, `Forge/`).
+>
+> ⚠️ Do **not** copy Combat Gods' *structure* blindly. It solves a far larger
+> problem than most mods face. Take the idioms; start from `samples/sample-mod/`.
+
 ---
 
 ## 1. Entry class

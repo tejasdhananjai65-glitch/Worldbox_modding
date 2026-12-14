@@ -33,6 +33,7 @@ It synthesizes findings from:
 
 ## 3. Subdirectories & Working Workspaces
 
+- [../samples/combat-gods/](../samples/combat-gods/): **The gold standard.** Combat Gods by Turbo, vendored byte-for-byte from a live install — 959 files, 303 `.cs`. The reference implementation behind every idiom in `references/patterns.md`. See [../samples/README.md](../samples/README.md) for attribution and terms.
 - [../samples/sample-mod/](../samples/sample-mod/): Baseline reference mod project demonstrating minimal working `mod.json` and basic power button registration.
 - [../samples/sample-mod2/](../samples/sample-mod2/): Extended reference mod project featuring localized traits, custom status effects, and custom tab layouts.
 - [../scripts/](../scripts/): Offline compile-check scripts. The Roslyn 4.9.2 Net472 compiler environment is restored on demand into `scripts/toolchain/` by `setup-toolchain.ps1`, giving a 2-second compile check without launching WorldBox.

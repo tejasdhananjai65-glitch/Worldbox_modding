@@ -1,0 +1,14 @@
+{
+ "trait_sakuga_starfall": "Starfall",
+ "trait_sakuga_starfall_info": "The sky turns red and the world holds its breath: stars rain on the whole battlefield, every one a burning crater, and the God falls last, as the sun that reshapes the land",
+ "trait_sakuga_starfall_info_2": "",
+ "trait_sakuga_zero_moment": "Zero Moment",
+ "trait_sakuga_zero_moment_info": "Time stops for everyone but the God. Twelve cuts from twelve directions, and only when it sheathes its blade do its foe and the ground beneath it split",
+ "trait_sakuga_zero_moment_info_2": "",
+ "trait_sakuga_last_light": "Last Light",
+ "trait_sakuga_last_light_info": "The blow that should have ended it never lands. Two heartbeats in a frozen world, then the God rises in a pillar of gold and its awakening scorches the land around it",
+ "trait_sakuga_last_light_info_2": "",
+
+ "sakuga_god_fallen": "The Combat God {0} has fallen",
+ "sakuga_fallen": "{0} has fallen"
+}

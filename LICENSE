@@ -38,3 +38,20 @@ Community mods referenced in research/ and evals/ are the work of their
 respective authors and are named for attribution. No community mod source is
 redistributed here as a third-party work; see samples/ for locally authored
 reference mods only.
+
+Exception — vendored reference implementation
+--------------------------------------------
+
+`samples/combat-gods/` contains **Combat Gods – Anime Combat for WorldBox**
+version 1.0.4 by **Turbo**, copied byte-for-byte, unmodified, from a live
+WorldBox install. It is included as the reference implementation for this skill.
+
+  * Steam Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=3819684072
+  * GameBanana:     https://gamebanana.com/mods/727740
+  * Author:         Turbo — Steam `turbonexic`, GameBanana `nexic`
+
+The author published the mod as a free public download and did not attach a
+licence to it. All rights in the mod, its source, art and design remain with
+the author; nothing here grants any additional permission. It is reproduced for
+reference and study only. Removing `samples/combat-gods/` does not affect the
+skill, the scripts, the templates or the research corpus.

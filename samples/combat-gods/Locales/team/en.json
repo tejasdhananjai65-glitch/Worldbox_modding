@@ -1,0 +1,45 @@
+{
+ "trait_sakuga_sky_relay": "Sky Relay",
+ "trait_sakuga_sky_relay_info": "Kicks an enemy into the sky; friends take turns kicking it on around the circle until the last one ends it with a smash, a spike into a crater, or a fireball that leaves the ground burning",
+ "trait_sakuga_sky_relay_info_2": "",
+
+ "trait_sakuga_cross_fang": "Cross Fang",
+ "trait_sakuga_cross_fang_info": "Two fighters (up to four for those who master it) dash through one enemy from opposite sides at the same instant. A heartbeat later it bursts, and the cuts scar the ground",
+ "trait_sakuga_cross_fang_info_2": "",
+
+ "trait_sakuga_unison_burst": "Unison Burst",
+ "trait_sakuga_unison_burst_info": "Up to ten fighters pour their auras into one, who lets it all go as a single wave that tears through the enemy line and ploughs a furrow across the land",
+ "trait_sakuga_unison_burst_info_2": "",
+
+ "trait_sakuga_twin_meteor": "Twin Meteor",
+ "trait_sakuga_twin_meteor_info": "Two friends leap from either side, hang a heartbeat side by side in the sky, and plunge together in two streaks of colour that land back to back on the same foe",
+ "trait_sakuga_twin_meteor_info_2": "",
+
+ "trait_sakuga_earth_and_sky": "Earth and Sky",
+ "trait_sakuga_earth_and_sky_info": "One pops the foe high into the air; on that very frame the other springs after it and spikes it straight back into the ground at its partner's feet",
+ "trait_sakuga_earth_and_sky_info_2": "",
+
+ "trait_sakuga_pincer_beams": "Pincer Beams",
+ "trait_sakuga_pincer_beams_info": "Two fighters charge together from two sides and fire at once: the beams cross on the foe, and the knot of light where they meet bursts",
+ "trait_sakuga_pincer_beams_info_2": "",
+
+ "trait_sakuga_shadow_formation": "Shadow Formation",
+ "trait_sakuga_shadow_formation_info": "Three fighters lock into a violet triangle and blur through a crowd as one shape, cutting everything it passes over",
+ "trait_sakuga_shadow_formation_info_2": "",
+
+ "trait_sakuga_hammer_anvil": "Hammer and Anvil",
+ "trait_sakuga_hammer_anvil_info": "One seizes the foe and holds it out like a target while the other gathers a blow; the hold breaks on the frame the fist lands and the foe is hurled away",
+ "trait_sakuga_hammer_anvil_info_2": "",
+
+ "trait_sakuga_orb_relay": "Orb Relay",
+ "trait_sakuga_orb_relay_info": "A ball of ki passed from hand to hand, growing and taking each one's colour with every catch, until the last one hurls it",
+ "trait_sakuga_orb_relay_info_2": "",
+
+ "trait_sakuga_spiral_assault": "Spiral Assault",
+ "trait_sakuga_spiral_assault_info": "A wheel of fighters runs circles round a strong foe, darting in one after another from every side as the spiral tightens, then all strike at once from its eye",
+ "trait_sakuga_spiral_assault_info_2": "",
+
+ "trait_sakuga_vanguard_charge": "Vanguard Charge",
+ "trait_sakuga_vanguard_charge_info": "The strongest leads a wedge of friends straight through the enemy line, bowling foes aside for the ones running in its wake, and ends it with a stomp",
+ "trait_sakuga_vanguard_charge_info_2": ""
+}
